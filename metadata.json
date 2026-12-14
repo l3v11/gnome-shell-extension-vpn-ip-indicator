@@ -1,9 +1,11 @@
 {
-    "description": "Display active VPN tunnel IPv4 addresses in the GNOME panel and copy to clipboard with one click.",
     "name": "VPN IP Indicator",
+    "description": "Display active VPN tunnel IPv4 addresses in the GNOME panel and copy to clipboard with one click.",
+    "uuid": "vpn-ip-indicator@l3v11.github.io",
     "shell-version": [
+        "50",
         "51"
     ],
     "url": "https://github.com/l3v11/gnome-shell-extension-vpn-ip-indicator",
-    "uuid": "vpn-ip-indicator@l3v11.github.io"
+    "version-name": "1.1"
 }
