@@ -56,7 +56,7 @@ class VPNIndicator {
             track_hover: true,
         });
 
-        this._ipButton.connect('clicked', () => {
+        this._ipButtonSignal = this._ipButton.connect('clicked', () => {
             this._copyIP(
                 this._primaryAddress,
                 this._primaryInterfaceName
@@ -76,7 +76,7 @@ class VPNIndicator {
             track_hover: true,
         });
 
-        this._arrowButton.connect('clicked', () => {
+        this._arrowButtonSignal = this._arrowButton.connect('clicked', () => {
             this.button.menu.toggle();
         });
 
@@ -386,7 +386,25 @@ class VPNIndicator {
 
         this._setMenuRegistered(false);
 
+        if (this._ipButtonSignal) {
+            this._ipButton.disconnect(this._ipButtonSignal);
+            this._ipButtonSignal = null;
+        }
+
+        if (this._arrowButtonSignal) {
+            this._arrowButton.disconnect(this._arrowButtonSignal);
+            this._arrowButtonSignal = null;
+        }
+
+        this._ipLabel.destroy();
+        this._ipButton.destroy();
+        this._arrowButton.destroy();
         this.button.destroy();
+
+        this._ipLabel = null;
+        this._ipButton = null;
+        this._arrowButton = null;
+        this.button = null;
     }
 }
 
